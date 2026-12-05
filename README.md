@@ -12,6 +12,7 @@ personal watchlist that is saved in the browser (no account needed).
 - Browsing: movie cards, search bar, movie details view
 - Organising: genre filter buttons, sort by rating / year / title
 - Personal: watchlist with add and remove, saved between visits with localStorage
+- Reviews: optional login; anyone can read reviews, logged-in users can write a review and give a star rating
 - Design: responsive layout, no sign-up needed
 
 ## How to run
@@ -24,11 +25,14 @@ personal watchlist that is saved in the browser (no account needed).
 ```
 index.html            Browse page: search, genre buttons, sort, movie grid
 watchlist.html        Saved movies with Remove buttons
+login.html            Login / sign-up page
 css/style.css         All styles
 data/movies.js        Movie data (JSON array in a JS constant)
 js/cards.js           Builds a card from a movie object, details modal
 js/filters.js         Search, genre and sort logic
 js/watchlist.js       localStorage add / remove / read
+js/auth.js            Login, sign-up and logout (localStorage)
+js/reviews.js         Write and show reviews and user ratings
 js/main.js            Wires everything together per page
 images/posters/       Poster images
 ```
@@ -37,9 +41,9 @@ images/posters/       Poster images
 
 | Person  | Area                         | Files                                            |
 |---------|------------------------------|--------------------------------------------------|
-| Mehreen | Design, layout, details view | `index.html`, `css/style.css`                    |
-| Aamna   | Data, cards, filters         | `data/movies.js`, `js/cards.js`, `js/filters.js` |
-| Tamseel | Watchlist                    | `watchlist.html`, `js/watchlist.js`              |
+| Mehreen | Layout, details view, watchlist logic | `index.html`, `js/watchlist.js` |
+| Aamna   | Data, cards, filters, login, reviews  | `data/movies.js`, `js/cards.js`, `js/filters.js`, `login.html`, `js/auth.js`, `js/reviews.js` |
+| Tamseel | Styling, watchlist page               | `css/style.css`, `watchlist.html` |
 
 `js/main.js` is shared. Tell the team before changing it.
 
