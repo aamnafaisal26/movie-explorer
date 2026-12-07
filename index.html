@@ -1,1 +1,52 @@
-<!-- Browse page (owner: Mehreen). Cards, search, genre buttons, sort. -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Explorer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Movie Explorer</h1>
+        <nav>
+            <a href="index.html">Browse</a>
+            <a href="watchlist.html">Watchlist (<span id="watchlist-count">0</span>)</a>
+            <span id="user-status"></span>
+        </nav>
+    </header>
+
+    <main>
+        <div class="controls">
+            <input id="search-input" type="text" placeholder="Search movies...">
+            <div id="genre-buttons"></div>
+            <select id="sort-select">
+                <option value="rating-desc">Rating: high to low</option>
+                <option value="rating-asc">Rating: low to high</option>
+                <option value="year">Year: newest first</option>
+                <option value="title">Title: A to Z</option>
+            </select>
+        </div>
+
+        <p id="empty-message"></p>
+        <div id="movie-grid"></div>
+    </main>
+
+    <div id="details-modal" style="display:none;">
+        <div class="modal-content">
+            <button id="modal-close">X</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="data/movies.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/watchlist.js"></script>
+    <script src="js/reviews.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
