@@ -10,7 +10,7 @@ personal watchlist that is saved in the browser (no account needed).
 ## Features
 
 - Browsing: movie cards, search bar, movie details view
-- Organising: genre filter buttons, sort by rating / year / title
+- Organising: genre dropdown, sort by rating / year / title
 - Personal: watchlist with add and remove, saved between visits with localStorage
 - Reviews: optional login; anyone can read reviews, logged-in users can write a review and give a star rating
 - Design: responsive layout, no sign-up needed
@@ -23,7 +23,7 @@ personal watchlist that is saved in the browser (no account needed).
 ## Project structure
 
 ```
-index.html            Browse page: search, genre buttons, sort, movie grid
+index.html            Browse page: search, genre dropdown, sort, movie grid
 watchlist.html        Saved movies with Remove buttons
 login.html            Login / sign-up page
 css/style.css         All styles
@@ -41,11 +41,10 @@ images/posters/       Poster images
 
 | Person  | Area                         | Files                                            |
 |---------|------------------------------|--------------------------------------------------|
-| Mehreen | Layout, details view, watchlist logic | `index.html`, `js/watchlist.js` |
-| Aamna   | Data, cards, filters, login, reviews  | `data/movies.js`, `js/cards.js`, `js/filters.js`, `login.html`, `js/auth.js`, `js/reviews.js` |
+| Mehreen | Browse page, watchlist logic, login, page start-up | `index.html`, `js/watchlist.js`, `login.html`, `js/auth.js`, `js/main.js` |
+| Aamna   | Data and posters, cards, details view, filters, reviews | `data/movies.js`, `images/posters/`, `js/cards.js`, `js/filters.js`, `js/reviews.js` |
 | Tamseel | Styling, watchlist page               | `css/style.css`, `watchlist.html` |
 
-`js/main.js` is shared. Tell the team before changing it.
 
 ## The movie object
 
@@ -69,9 +68,9 @@ Every movie in `data/movies.js` has exactly these fields. Do not rename them.
 - Open a pull request when a piece is done; one teammate reviews, then merge.
 - Keep `main` always working.
 
-## To do
+## Status
 
-- [ ] Add 30-50 movies to `data/movies.js` with poster images
-- [ ] Polish the card and modal design
-- [ ] Test on a phone-sized screen
-- [ ] Empty states and final README screenshots
+- [x] Add 50 movies to `data/movies.js` with poster images
+- [x] Polish the card and modal design
+- [x] Test on a phone-sized screen
+- [x] Empty states
