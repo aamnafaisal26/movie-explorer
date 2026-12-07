@@ -21,7 +21,9 @@ let filterState = {
 function applyFilters(){
     let moviesfound=[]
     for(let i=0;i<MOVIES.length;i++){
-        if((((MOVIES[i].title).toLowerCase()).includes(filterState.search.toLowerCase())) &&(filterState.genre=="All" ||MOVIES[i].genres.includes(filterState.genre))){
+        let titleMatches=MOVIES[i].title.toLowerCase().includes(filterState.search.toLowerCase());
+        let genreMatches=filterState.genre=="All" || MOVIES[i].genres.includes(filterState.genre);
+        if(titleMatches && genreMatches){
             moviesfound.push(MOVIES[i]);
         }
     }
