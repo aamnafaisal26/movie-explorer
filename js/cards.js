@@ -15,7 +15,7 @@ year.className="card-meta";
 year.textContent=movie.year;
 let rating=document.createElement("p");
 rating.className="card-rating";
-rating.textContent="⭐ " + movie.rating;
+rating.textContent="⭐ " + movie.rating.toFixed(1);
 let genres=document.createElement("div");
 genres.className="card-genres";
 for (let i=0;i<movie.genres.length;i++){
@@ -87,7 +87,7 @@ function showDetails(movie){
 
     let info=document.createElement("p");
     info.className="card-meta";
-    info.textContent=movie.year+" · ⭐ "+movie.rating;
+    info.textContent=movie.year+" · ⭐ "+movie.rating.toFixed(1);
 
     let genres=document.createElement("div");
     genres.className="card-genres";
