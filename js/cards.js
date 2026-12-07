@@ -1,4 +1,3 @@
-// Cards (owner: Aamna). Build one card from one movie object; details view.
 
 function createMovieCard(movie){
 let card = document.createElement("div");
@@ -34,7 +33,6 @@ body.appendChild(year);
 body.appendChild(rating);     
 body.appendChild(genres);
 card.appendChild(body);  
-// watchlist button (uses Mehreen's watchlist.js once it exists)
 if (typeof toggleWatchlist == "function"){
     let btn=document.createElement("button");
     btn.className="watchlist-btn";
@@ -46,7 +44,7 @@ if (typeof toggleWatchlist == "function"){
         btn.textContent="+ Watchlist";
     }
     btn.addEventListener("click", function(event){
-        event.stopPropagation();       // don't open the pop-up when the button is clicked
+        event.stopPropagation();
         toggleWatchlist(movie.id);
         if (isInWatchlist(movie.id)){
             btn.textContent="✓ In Watchlist";
@@ -77,25 +75,20 @@ function renderMovies(list, gridId){
 }
 
 function showDetails(movie){
-    // find the pop-up box and empty it
     let body=document.getElementById("modal-body");
     body.innerHTML="";
 
-    // big poster
     let img=document.createElement("img");
     img.src=movie.poster;
     img.alt=movie.title;
 
-    // title
     let title=document.createElement("h2");
     title.textContent=movie.title;
 
-    // year and rating on one line
     let info=document.createElement("p");
     info.className="card-meta";
     info.textContent=movie.year+" · ⭐ "+movie.rating;
 
-    // genre tags (same loop as the card)
     let genres=document.createElement("div");
     genres.className="card-genres";
     for (let i=0;i<movie.genres.length;i++){
@@ -105,15 +98,12 @@ function showDetails(movie){
         genres.appendChild(tag);
     }
 
-    // description
     let desc=document.createElement("p");
     desc.textContent=movie.description;
 
-    // empty box where reviews.js will draw the reviews
     let reviews=document.createElement("div");
     reviews.id="reviews-section";
 
-    // put everything into the pop-up
     body.appendChild(img);
     body.appendChild(title);
     body.appendChild(info);
@@ -121,10 +111,8 @@ function showDetails(movie){
     body.appendChild(desc);
     body.appendChild(reviews);
 
-    // show the pop-up
     document.getElementById("details-modal").style.display="flex";
 
-    // show this movie's reviews inside the empty box (reviews.js)
     renderReviews(movie);
 }
 

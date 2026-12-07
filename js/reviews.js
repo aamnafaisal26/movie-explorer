@@ -1,11 +1,9 @@
-// Reviews (owner: Aamna). Save and show reviews and user star ratings.
 
-// who is logged in: uses getCurrentUser() from auth.js once it exists
 function reviewUser(){
     if (typeof getCurrentUser == "function"){
-        return getCurrentUser();      // null if nobody is logged in
+        return getCurrentUser();
     }
-    return "guest";                   // auth.js not ready yet, so allow testing
+    return "guest";
 }
 
 function getAllReviews(){
@@ -25,7 +23,6 @@ function addReview(movieId, stars, text){
         text: text
     };
 
-    // one review per user per movie: remove this user's old review first
     let newList = [];
     for (let i=0;i<list.length;i++){
         if (!(list[i].movieId == movieId && list[i].user == review.user)){
@@ -89,7 +86,6 @@ function renderReviews(movie){
         box.appendChild(r);
     }
 
-    // ----- the form (only if logged in) -----
     let user = reviewUser();
     if (user == null){
         let link = document.createElement("a");
@@ -102,7 +98,6 @@ function renderReviews(movie){
     let form = document.createElement("div");
     form.className = "review-form";
 
-    // stars dropdown 1 to 5 (same pattern as the genre dropdown)
     let stars = document.createElement("select");
     for (let i=5;i>=1;i--){
         let option = document.createElement("option");
@@ -111,11 +106,9 @@ function renderReviews(movie){
         stars.appendChild(option);
     }
 
-    // text box
     let textBox = document.createElement("textarea");
     textBox.placeholder = "Write your review...";
 
-    // submit button
     let button = document.createElement("button");
     button.textContent = "Submit review";
     button.addEventListener("click", function(){
@@ -124,7 +117,7 @@ function renderReviews(movie){
             return;
         }
         addReview(movie.id, Number(stars.value), textBox.value.trim());
-        renderReviews(movie);          // redraw so the new review shows straight away
+        renderReviews(movie);
     });
 
     form.appendChild(stars);
